@@ -9,13 +9,14 @@
 
 library(dplyr)
 library(Seurat)
+library(here)
 # Following Seurat documentation from NIH: https://bioinformatics.ccr.cancer.gov/docs/getting-started-with-scrna-seq/IntroToR_Seurat/
-
-seurat_obj <- readRDS("data/seurat_raw.rds") #seurat object from script 01
-num_genes_remaining <- length(rownames(seurat_obj))
-print(paste("Starting number of genes:", num_genes_remaining))
+seurat_obj <- readRDS(here("data", "seurat_raw.rds")) #seurat object from script 01
 
 # --------- QUALITY CONTROL (QC) ---------
+
+num_genes_remaining <- length(rownames(seurat_obj))
+print(paste("Starting number of genes:", num_genes_remaining))
 
 # Remove genes that are not expressed in any cell
 seurat_obj <- subset(seurat_obj, features = rownames(seurat_obj)[Matrix::rowSums(GetAssayData(seurat_obj, layer = "counts")) > 0])
@@ -103,4 +104,4 @@ SCAnn <- SingleR(test = SCE_all, ref = monaco_ref_filtered, labels = monaco_ref_
 seurat_obj$tcell_type <- SCAnn$labels
 
 # Save cleaned and annotated data as file
-saveRDS(seurat_obj, file = "data/seurat_annotated.rds")
+saveRDS(seurat_obj, file = here("data", "seurat_annotated.rds"))

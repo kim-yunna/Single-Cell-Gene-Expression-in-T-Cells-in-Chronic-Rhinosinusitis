@@ -57,4 +57,7 @@ census$close()
 print(seurat_obj)
 
 #save queried data to file for future use
-saveRDS(seurat_obj, file = "data/seurat_raw.rds")
+library(here)
+
+# Save the Seurat object
+saveRDS(seurat_obj, file = here("data", "seurat_raw.rds"))

@@ -11,7 +11,7 @@
 library(dplyr)
 library(Seurat)
 #load cleaned and annotated data 
-seurat_all <- readRDS("data/seurat_annotated.rds") #seurat object from script 02
+seurat_all <- readRDS(here("data", "seurat_annotated.rds")) #seurat object from script 02
 
 # ---------- Observations per disease group (class imbalance) -----------
 disease_counts <- table(
