@@ -66,12 +66,11 @@ p_cluster
 p_disease
 p_tcell
 
-# Save image file into "output/plots/" subfolder
-ggsave("output/plots/umap_clusters.png", plot = p_cluster, width = 13, height = 5, dpi = 300)
-ggsave("output/plots/umap_disease.png", plot = p_disease, width = 13, height = 5, dpi = 300)
-ggsave("output/plots/umap_tcell.png", plot = p_tcell, width = 13, height = 5, dpi = 300)
+library(here)
 
-
-
+#Save plots using here()
+ggsave(here("output", "plots", "umap_clusters.png"), plot = p_cluster, width = 13, height = 5, dpi = 300)
+ggsave(here("output", "plots", "umap_disease.png"),  plot = p_disease, width = 13, height = 5, dpi = 300)
+ggsave(here("output", "plots", "umap_tcell.png"),    plot = p_tcell,   width = 13, height = 5, dpi = 300)
 
 
