@@ -95,7 +95,7 @@ selected_labels <- c("Th1 cells", "Th2 cells","Th17 cells", "T regulatory cells"
 monaco_ref_filtered <- monaco_ref[, monaco_ref$label.fine %in% selected_labels]
 
 # Convert Seurat object to a SingleCellExperiment format
-SCE_all <- as.SingleCellExperiment(seurat_named)
+SCE_all <- as.SingleCellExperiment(seurat_obj)
 
 # Annotate CD4+ T cells with Monaco Immune Data reference (using label.fine for detailed annotation)
 SCAnn <- SingleR(test = SCE_all, ref = monaco_ref_filtered, labels = monaco_ref_filtered$label.fine)
