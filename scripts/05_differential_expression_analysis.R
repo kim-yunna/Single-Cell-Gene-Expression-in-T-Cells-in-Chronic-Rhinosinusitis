@@ -93,9 +93,9 @@ combined_dots
 ggsave(here("output", "plots", "tcell_markers_dotplots.png"), plot = combined_dots, width = 15, height = 10, dpi = 1000)
 
 # Make violin plot for Th2 Markers
-vplot_th2 <- VlnPlot(seurat_all, features = th2_markers, group.by = "disease")
+vplot_th2 <- VlnPlot(seurat_all, features = th2_markers, group.by = "disease", ncol = 2)
 vplot_th2
 
 #Save plots using here()
-ggsave(here("output", "plots", "th2_violin_plot.png"), plot = vplot_th2, width = 13, height = 5, dpi = 300)
+ggsave(here("output", "plots", "th2_violin_plot.png"), plot = vplot_th2, width = 20, height = 10, dpi = 300)
 
