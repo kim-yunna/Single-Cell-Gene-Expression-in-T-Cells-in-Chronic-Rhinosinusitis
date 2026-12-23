@@ -92,16 +92,37 @@ combined_dots
 #Save plots using here()
 ggsave(here("output", "plots", "tcell_markers_dotplots.png"), plot = combined_dots, width = 15, height = 10, dpi = 1000)
 
-# Make violin plot for Th2 Markers
-vplot_th2 <- VlnPlot(seurat_all, features = th2_markers, group.by = "disease", ncol = 2)
+# ----------- Vizualize expression of T-cell markers by Subtype ----------------
+
+# Violin plot for Th1 Markers
+seurat_th1 <- subset(seurat_all, subset = tcell_type == "Th1 cells")
+vplot_th1 <- VlnPlot(seurat_th1, features = th1_markers, group.by = "disease", ncol = 2)
+vplot_th1
+
+#Save plots using here()
+ggsave(here("output", "plots", "th1_violin_plot.png"), plot = vplot_th1, width = 20, height = 10, dpi = 300)
+
+
+# Violin plot for Th2 Markers
+seurat_th2 <- subset(seurat_all, subset = tcell_type == "Th2 cells")
+vplot_th2 <- VlnPlot(seurat_th2, features = th2_markers, group.by = "disease", ncol = 2)
 vplot_th2
 
 #Save plots using here()
 ggsave(here("output", "plots", "th2_violin_plot.png"), plot = vplot_th2, width = 20, height = 10, dpi = 300)
 
 
-# Make violin plot for Treg Markers
-vplot_treg <- VlnPlot(seurat_all, features = treg_markers, group.by = "disease", ncol = 2)
+# Violin plot for Th17 Markers
+seurat_th17 <- subset(seurat_all, subset = tcell_type == "Th17 cells")
+vplot_th17 <- VlnPlot(seurat_th17, features = th17_markers, group.by = "disease", ncol = 2)
+vplot_th17
+
+#Save plots using here()
+ggsave(here("output", "plots", "th17_violin_plot.png"), plot = vplot_th17, width = 20, height = 10, dpi = 300)
+
+# Violin plot for Treg Markers
+seurat_treg <- subset(seurat_all, subset = tcell_type == "T regulatory cells")
+vplot_treg <- VlnPlot(seurat_treg, features = treg_markers, group.by = "disease", ncol = 2)
 vplot_treg
 
 #Save plots using here()
