@@ -56,7 +56,7 @@ library(patchwork)
 #Categorize T-cell markers <https://www.biocompare.com/Editorial-Articles/569888-A-Guide-to-T-Cell-Markers/>
 th1_markers <- c("IFNG", "IL2", "STAT4", "TNF") #IL6, IL12 not found
 th2_markers <- c("IL10RA", "IL10RB", "STAT6", "GATA3") #IL4 not detected
-th17_markers <- c("IL17A","IL26", "CCR6", "KLRB1") #IL25, CD196 not detected
+th17_markers <- c("IL17A","IL26", "CCR6", "KLRB1", "IL22") #IL25, CD196 not detected
 treg_markers <- c("TGFB1", "CTLA4", "IL2RA", "FOXP3")
 
 # Dot plots
