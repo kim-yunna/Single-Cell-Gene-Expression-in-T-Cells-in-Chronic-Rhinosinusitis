@@ -99,3 +99,11 @@ vplot_th2
 #Save plots using here()
 ggsave(here("output", "plots", "th2_violin_plot.png"), plot = vplot_th2, width = 20, height = 10, dpi = 300)
 
+
+# Make violin plot for Treg Markers
+vplot_treg <- VlnPlot(seurat_all, features = treg_markers, group.by = "disease", ncol = 2)
+vplot_treg
+
+#Save plots using here()
+ggsave(here("output", "plots", "treg_violin_plot.png"), plot = vplot_treg, width = 20, height = 10, dpi = 300)
+
