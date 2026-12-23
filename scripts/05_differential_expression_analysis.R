@@ -55,7 +55,7 @@ library(patchwork)
 
 #Categorize T-cell markers <https://www.biocompare.com/Editorial-Articles/569888-A-Guide-to-T-Cell-Markers/>
 th1_markers <- c("IFNG", "IL2", "STAT4", "TNF") #IL6, IL12 not found
-th2_markers <- c("IL5", "IL13", "IL10RA", "IL10RB", "STAT6", "GATA3", "PTGDR2") #IL4 not detected
+th2_markers <- c("IL10RA", "IL10RB", "STAT6", "GATA3") #IL4 not detected
 th17_markers <- c("IL17A","IL26", "CCR6", "KLRB1") #IL25, CD196 not detected
 treg_markers <- c("TGFB1", "CTLA4", "IL2RA", "FOXP3")
 
@@ -90,5 +90,12 @@ combined_dots
 
 # Save to one image
 #Save plots using here()
-ggsave(here("output", "plots", "tcell_markers_dotplots.png"), plot = combined_dots, width = 15, height = 10, dpi = 3000)
+ggsave(here("output", "plots", "tcell_markers_dotplots.png"), plot = combined_dots, width = 15, height = 10, dpi = 1000)
+
+# Make violin plot for Th2 Markers
+vplot_th2 <- VlnPlot(seurat_all, features = th2_markers, group.by = "disease")
+vplot_th2
+
+#Save plots using here()
+ggsave(here("output", "plots", "th2_violin_plot.png"), plot = vplot_th2, width = 13, height = 5, dpi = 300)
 
