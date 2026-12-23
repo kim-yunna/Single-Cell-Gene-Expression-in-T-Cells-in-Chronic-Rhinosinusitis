@@ -7,7 +7,6 @@
 # R Version:   4.5.2
 # =================================================================================
 
-
 library(dplyr)
 library(Seurat)
 #load cleaned and annotated data 
